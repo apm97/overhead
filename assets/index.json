@@ -1,0 +1,756 @@
+{
+ "_": {
+  "maps": "every texture set is <file>_c.webp colour (sRGB, light cavity shading baked in), <file>_n.webp normal (tangent space, OpenGL, +y up), <file>_r.webp packed: R ambient occlusion, G roughness, B metalness (three.js can take it as aoMap, roughnessMap and metalnessMap with roughness 1, metalness 1). Facades also have <file>_e.webp, lit windows at night (sRGB emissive colour)",
+  "size": "metres covered by one repeat, true world size (a number is square, [w, h] otherwise)",
+  "avg": "average colour in sRGB",
+  "use": "repeat = 1 / size with uv in metres",
+  "tint": "colours are real albedo; lighten or tint with material.color or vertex colour"
+ },
+ "textures": {
+  "asphalt_cracked": {
+   "file": "ground/asphalt_cracked",
+   "size": 1.85,
+   "what": "crazed, crocodile-cracked asphalt",
+   "avg": "#6b6863",
+   "rough": 0.69,
+   "kb": 546
+  },
+  "asphalt_dark": {
+   "file": "ground/asphalt_dark",
+   "size": 2,
+   "what": "newer dark asphalt",
+   "avg": "#4a4947",
+   "rough": 0.83,
+   "kb": 516
+  },
+  "asphalt_light": {
+   "file": "ground/asphalt_light",
+   "size": 4,
+   "what": "worn, sun-bleached asphalt, light grey",
+   "avg": "#7d7b76",
+   "rough": 0.93,
+   "kb": 437
+  },
+  "asphalt_macro": {
+   "file": "ground/asphalt_macro",
+   "size": 30,
+   "what": "30 m of real road from above: cracks, tyre marks, stains. Multiply over a detail asphalt at this scale",
+   "avg": "#72706d",
+   "rough": 0.78,
+   "kb": 351
+  },
+  "asphalt_wet": {
+   "file": "ground/asphalt_wet",
+   "size": 4,
+   "what": "rain-wet asphalt with puddles: mirror-smooth water in the hollows, damp grain between. Roughness .05 water, .4 to .6 damp",
+   "avg": "#3c3b3a",
+   "rough": 0.38,
+   "kb": 371
+  },
+  "barrier_concrete": {
+   "file": "ground/barrier_concrete",
+   "size": 2.7,
+   "what": "cast concrete with rain stains, for New Jersey barriers and piers",
+   "avg": "#a09d96",
+   "rough": 0.74,
+   "kb": 125
+  },
+  "cliff_brown": {
+   "file": "rock/cliff_brown",
+   "size": 6.8,
+   "what": "broken brown-grey rock, Karakoram valley walls",
+   "avg": "#7a6a5a",
+   "rough": 0.88,
+   "kb": 649
+  },
+  "cliff_grey": {
+   "file": "rock/cliff_grey",
+   "size": 4,
+   "what": "layered grey limestone, strata run along u",
+   "avg": "#8a8680",
+   "rough": 0.61,
+   "kb": 481
+  },
+  "cliff_red": {
+   "file": "rock/cliff_red",
+   "size": 6,
+   "what": "layered red sandstone, strata run along u. Works from 4 m to 12 m a tile",
+   "avg": "#a1603e",
+   "rough": 0.86,
+   "kb": 353
+  },
+  "concrete_slabs": {
+   "file": "ground/concrete_slabs",
+   "size": 1.83,
+   "what": "concrete paving slabs",
+   "avg": "#8a8780",
+   "rough": 0.94,
+   "kb": 131
+  },
+  "crops": {
+   "file": "ground/crops",
+   "size": 6,
+   "what": "young crop in drill rows 37 cm apart, rows run along v",
+   "avg": "#6d6b44",
+   "rough": 0.85,
+   "kb": 627
+  },
+  "desert_scrub": {
+   "file": "ground/desert_scrub",
+   "size": 4,
+   "what": "red dirt with small stones, Monument Valley floor",
+   "avg": "#8e6243",
+   "rough": 0.96,
+   "kb": 721
+  },
+  "drystone": {
+   "file": "rock/drystone",
+   "size": 3,
+   "what": "dry stone wall",
+   "avg": "#817e75",
+   "rough": 0.84,
+   "kb": 474
+  },
+  "f_apt_grey": {
+   "file": "props/f_apt_grey",
+   "size": [
+    20.8,
+    22.4
+   ],
+   "what": "modern flats, exposed concrete with dark panels and French balconies, fits any city",
+   "avg": "#70706f",
+   "rough": 0.48,
+   "kb": 131,
+   "bay": 5.2,
+   "floor": 3.2,
+   "glass": false
+  },
+  "f_dxb_balcony": {
+   "file": "props/f_dxb_balcony",
+   "size": [
+    24,
+    26.4
+   ],
+   "what": "white apartment tower with deep balconies and glass railings",
+   "avg": "#838481",
+   "rough": 0.33,
+   "kb": 150,
+   "bay": 4.0,
+   "floor": 3.3,
+   "glass": true
+  },
+  "f_dxb_blue": {
+   "file": "props/f_dxb_blue",
+   "size": [
+    24,
+    31.2
+   ],
+   "what": "Dubai office tower: blue unitised glass, spandrel band and silver fins every second panel",
+   "avg": "#71828d",
+   "rough": 0.09,
+   "kb": 85,
+   "bay": 1.5,
+   "floor": 3.9,
+   "glass": true
+  },
+  "f_dxb_bronze": {
+   "file": "props/f_dxb_bronze",
+   "size": [
+    21.6,
+    28.8
+   ],
+   "what": "Dubai tower: gold-bronze glass between deep horizontal metal sunshades",
+   "avg": "#7e6f5a",
+   "rough": 0.15,
+   "kb": 79,
+   "bay": 1.35,
+   "floor": 3.6,
+   "glass": true
+  },
+  "f_dxb_stone": {
+   "file": "props/f_dxb_stone",
+   "size": [
+    21.6,
+    28.8
+   ],
+   "what": "Dubai hotel or flats: sand-coloured stone frame, deep teal windows",
+   "avg": "#948e7e",
+   "rough": 0.4,
+   "kb": 127,
+   "bay": 3.6,
+   "floor": 3.6,
+   "glass": true
+  },
+  "f_sa_brick": {
+   "file": "props/f_sa_brick",
+   "size": [
+    12.8,
+    13.2
+   ],
+   "what": "South Asian brick house: painted concrete bands, sunshades over iron-grilled windows, drainpipe",
+   "avg": "#8b6b5a",
+   "rough": 0.72,
+   "kb": 407,
+   "bay": 3.2,
+   "floor": 3.3,
+   "glass": false
+  },
+  "f_sa_office": {
+   "file": "props/f_sa_office",
+   "size": [
+    19.2,
+    19.8
+   ],
+   "what": "Pakistani commercial plaza: painted plaster, concrete sun fins, sliding aluminium windows, air conditioners",
+   "avg": "#878172",
+   "rough": 0.58,
+   "kb": 167,
+   "bay": 3.2,
+   "floor": 3.3,
+   "glass": false
+  },
+  "f_sa_plaster": {
+   "file": "props/f_sa_plaster",
+   "size": [
+    12.8,
+    13.2
+   ],
+   "what": "South Asian plaster house: monsoon stains, recessed balconies with pierced parapets, grilled green windows",
+   "avg": "#948e7b",
+   "rough": 0.76,
+   "kb": 244,
+   "bay": 6.4,
+   "floor": 3.3,
+   "glass": false
+  },
+  "f_tk_apt": {
+   "file": "props/f_tk_apt",
+   "size": [
+    18,
+    17.4
+   ],
+   "what": "Tokyo flats: tiled balcony fronts, washing, air conditioners, warm windows",
+   "avg": "#969187",
+   "rough": 0.43,
+   "kb": 131,
+   "bay": 6.0,
+   "floor": 2.9,
+   "glass": false
+  },
+  "f_tk_office": {
+   "file": "props/f_tk_office",
+   "size": [
+    19.2,
+    21.6
+   ],
+   "what": "Tokyo office: glazed tile, paired windows with blinds, mostly lit in cool white",
+   "avg": "#857c6c",
+   "rough": 0.24,
+   "kb": 120,
+   "bay": 3.2,
+   "floor": 3.6,
+   "glass": false
+  },
+  "grass_dry": {
+   "file": "ground/grass_dry",
+   "size": 2,
+   "what": "bleached dry grass",
+   "avg": "#988864",
+   "rough": 0.96,
+   "kb": 695
+  },
+  "grass_sparse": {
+   "file": "ground/grass_sparse",
+   "size": 2,
+   "what": "thin grass over soil, half dry",
+   "avg": "#736c47",
+   "rough": 0.99,
+   "kb": 610
+  },
+  "meadow": {
+   "file": "ground/meadow",
+   "size": 1.4,
+   "what": "thick pasture grass",
+   "avg": "#5b6634",
+   "rough": 0.85,
+   "kb": 625
+  },
+  "meadow_rough": {
+   "file": "ground/meadow_rough",
+   "size": 2,
+   "what": "grazed grass with twigs and litter",
+   "avg": "#576134",
+   "rough": 0.99,
+   "kb": 649
+  },
+  "metal_orange": {
+   "file": "props/metal_orange",
+   "size": 2.5,
+   "what": "international orange bridge paint: chalked by sun and salt, light rust streaks down v",
+   "avg": "#ae3d28",
+   "rough": 0.48,
+   "kb": 20
+  },
+  "plaster_mould": {
+   "file": "ground/plaster_mould",
+   "size": 1.8,
+   "what": "monsoon-stained plaster with black mould streaks",
+   "avg": "#a4a096",
+   "rough": 0.85,
+   "kb": 405
+  },
+  "plaster_peeling": {
+   "file": "ground/plaster_peeling",
+   "size": 1.85,
+   "what": "old plaster fallen off red brick",
+   "avg": "#af9985",
+   "rough": 0.91,
+   "kb": 336
+  },
+  "plaster_worn": {
+   "file": "ground/plaster_worn",
+   "size": 2.5,
+   "what": "painted plaster, small chips. Tint it with vertex or material colour",
+   "avg": "#c7c0b2",
+   "rough": 0.65,
+   "kb": 325
+  },
+  "rock_face": {
+   "file": "rock/rock_face",
+   "size": 20,
+   "what": "big fractured grey rock wall",
+   "avg": "#8a8782",
+   "rough": 0.88,
+   "kb": 396
+  },
+  "roof_tin": {
+   "file": "props/roof_tin",
+   "size": 1.8,
+   "what": "worn corrugated iron, ribs run along v",
+   "avg": "#898682",
+   "rough": 0.62,
+   "kb": 343
+  },
+  "roof_tin_rust": {
+   "file": "props/roof_tin_rust",
+   "size": 2,
+   "what": "rusted corrugated iron, ribs run along v",
+   "avg": "#754631",
+   "rough": 0.94,
+   "kb": 102
+  },
+  "sand_red": {
+   "file": "ground/sand_red",
+   "size": 3,
+   "what": "fine red desert sand",
+   "avg": "#aa6e4c",
+   "rough": 0.96,
+   "kb": 281
+  },
+  "scree": {
+   "file": "rock/scree",
+   "size": 2,
+   "what": "broken grey stones, 2 to 15 cm",
+   "avg": "#7e7b73",
+   "rough": 0.77,
+   "kb": 576
+  },
+  "scree_big": {
+   "file": "rock/scree_big",
+   "size": 3,
+   "what": "gravel and stones in dirt, debris at a cliff foot",
+   "avg": "#7d7772",
+   "rough": 0.88,
+   "kb": 616
+  },
+  "shutter": {
+   "file": "props/shutter",
+   "size": 2,
+   "what": "roller shutter slats run along u. Tint freely",
+   "avg": "#9b9fa1",
+   "rough": 0.63,
+   "kb": 127
+  },
+  "shutter_rust": {
+   "file": "props/shutter_rust",
+   "size": 2,
+   "what": "old rusty roller shutter",
+   "avg": "#322d31",
+   "rough": 0.84,
+   "kb": 396
+  },
+  "sidewalk_asia": {
+   "file": "ground/sidewalk_asia",
+   "size": 2,
+   "what": "interlocking concrete tuff tile, South Asian pavement",
+   "avg": "#878177",
+   "rough": 0.94,
+   "kb": 237
+  },
+  "sidewalk_tokyo": {
+   "file": "ground/sidewalk_tokyo",
+   "size": 1.8,
+   "what": "mixed pink and grey interlocking blocks",
+   "avg": "#8c8681",
+   "rough": 0.61,
+   "kb": 491
+  },
+  "slush": {
+   "file": "ground/slush",
+   "size": 3,
+   "what": "dirty slush over wet asphalt, stretched along v",
+   "avg": "#6b6b6a",
+   "rough": 0.35,
+   "kb": 421
+  },
+  "snow_fresh": {
+   "file": "ground/snow_fresh",
+   "size": 3,
+   "what": "fresh, wind-smoothed snow",
+   "avg": "#e6ebf2",
+   "rough": 0.77,
+   "kb": 299
+  },
+  "snow_packed": {
+   "file": "ground/snow_packed",
+   "size": 3,
+   "what": "driven, polished snow with tyre texture along v",
+   "avg": "#cbd0d8",
+   "rough": 0.58,
+   "kb": 358
+  },
+  "snow_rock": {
+   "file": "rock/snow_rock",
+   "size": 6,
+   "what": "alpine rock with snow lying on the ledges (snow sits toward +v)",
+   "avg": "#a8acb1",
+   "rough": 0.6,
+   "kb": 275
+  },
+  "tactile": {
+   "file": "props/tactile",
+   "size": 0.8,
+   "what": "yellow raised-dot guide paving",
+   "avg": "#b8963a",
+   "rough": 0.48,
+   "kb": 100
+  },
+  "tile_tokyo": {
+   "file": "props/tile_tokyo",
+   "size": 1.2,
+   "what": "45 x 95 mm glazed facade tile laid level, warm beige, tint freely",
+   "avg": "#ad9e88",
+   "rough": 0.43,
+   "kb": 41
+  },
+  "verge_dirt": {
+   "file": "ground/verge_dirt",
+   "size": 2,
+   "what": "dusty compacted dirt, Punjab roadside",
+   "avg": "#897460",
+   "rough": 0.96,
+   "kb": 637
+  },
+  "verge_gravel": {
+   "file": "ground/verge_gravel",
+   "size": 2,
+   "what": "loose stones and dirt beside a road",
+   "avg": "#7d7366",
+   "rough": 0.93,
+   "kb": 689
+  }
+ },
+ "skies": {
+  "day_clear": {
+   "file": "sky/day_clear",
+   "what": "clear blue, a few small clouds",
+   "sun": [
+    35.02,
+    28.3,
+    "#feffe8"
+   ],
+   "horizon": "#c9e9ff",
+   "zenith": "#6585b8"
+  },
+  "day_cumulus": {
+   "file": "sky/day_cumulus",
+   "what": "fair weather cumulus",
+   "sun": [
+    34.26,
+    47.88,
+    "#fbffee"
+   ],
+   "horizon": "#9ea7b2",
+   "zenith": "#a0aabb"
+  },
+  "golden": {
+   "file": "sky/golden",
+   "what": "low warm sun, soft broken clouds",
+   "sun": [
+    39.4,
+    6.86,
+    "#ffcc8a"
+   ],
+   "horizon": "#cfc1b3",
+   "zenith": "#6c829f"
+  },
+  "dusk": {
+   "file": "sky/dusk",
+   "what": "after sunset, pink to blue",
+   "sun": [
+    32.76,
+    -2,
+    "#ffb5a4"
+   ],
+   "horizon": "#bb9298",
+   "zenith": "#797fa4"
+  },
+  "night_city": {
+   "file": "sky/night_city",
+   "what": "dark blue cloud, warm street glow at the horizon",
+   "sun": null,
+   "horizon": "#4b484c",
+   "zenith": "#293345"
+  },
+  "night_stars": {
+   "file": "sky/night_stars",
+   "what": "Milky Way arch, very dark",
+   "sun": null,
+   "horizon": "#3e4248",
+   "zenith": "#333b44"
+  },
+  "overcast_snow": {
+   "file": "sky/overcast_snow",
+   "what": "bright soft overcast, ground lit as snow",
+   "sun": null,
+   "horizon": "#adaeb1",
+   "zenith": "#d2d5dd"
+  },
+  "mountain_clear": {
+   "file": "sky/mountain_clear",
+   "what": "deep blue high altitude sky",
+   "sun": [
+    36.26,
+    53.12,
+    "#fff9f3"
+   ],
+   "horizon": "#aac3e0",
+   "zenith": "#6782a9"
+  },
+  "haze_warm": {
+   "file": "sky/haze_warm",
+   "what": "dusty golden South Asian haze",
+   "sun": [
+    -10.82,
+    28.52,
+    "#fff1d6"
+   ],
+   "horizon": "#e7cda9",
+   "zenith": "#a7a6a5"
+  },
+  "fog_bay": {
+   "file": "sky/fog_bay",
+   "what": "thin sea mist with a low sun breaking through",
+   "sun": [
+    35.66,
+    3.31,
+    "#ffc597"
+   ],
+   "horizon": "#b3aeb0",
+   "zenith": "#aab4c6"
+  },
+  "dawn": {
+   "file": "sky/dawn",
+   "what": "sun at the horizon, pink band",
+   "sun": [
+    34.87,
+    0,
+    "#ffedcd"
+   ],
+   "horizon": "#d8c2b3",
+   "zenith": "#6e7b96"
+  }
+ },
+ "rocks": {
+  "boulder_a": {
+   "file": "rock/boulder_a",
+   "size": [
+    1.27,
+    1,
+    1.83
+   ],
+   "what": "rounded grey granite boulder",
+   "avg": "#8b867d",
+   "tris": [
+    1200,
+    488
+   ]
+  },
+  "boulder_b": {
+   "file": "rock/boulder_b",
+   "size": [
+    2.53,
+    0.88,
+    1.23
+   ],
+   "what": "long flat-sided boulder",
+   "avg": "#9a8d7c",
+   "tris": [
+    1200,
+    405
+   ]
+  },
+  "boulder_c": {
+   "file": "rock/boulder_c",
+   "size": [
+    2.41,
+    1.47,
+    3.07
+   ],
+   "what": "broad cracked boulder",
+   "avg": "#988b7b",
+   "tris": [
+    1200,
+    280
+   ]
+  },
+  "boulder_d": {
+   "file": "rock/boulder_d",
+   "size": [
+    2.52,
+    1.9,
+    2.5
+   ],
+   "what": "tall blocky boulder",
+   "avg": "#948878",
+   "tris": [
+    1200,
+    280
+   ]
+  },
+  "stone_a": {
+   "file": "rock/stone_a",
+   "size": [
+    0.67,
+    0.65,
+    1.21
+   ],
+   "what": "small angular block",
+   "avg": "#91877b",
+   "tris": [
+    700,
+    160
+   ]
+  },
+  "cliff_a": {
+   "file": "rock/cliff_a",
+   "size": [
+    4.95,
+    3.56,
+    3.83
+   ],
+   "what": "cliff chunk, 7 m",
+   "avg": "#8a857c",
+   "tris": [
+    1400,
+    339
+   ]
+  },
+  "cliff_b": {
+   "file": "rock/cliff_b",
+   "size": [
+    2.71,
+    2.47,
+    2.13
+   ],
+   "what": "cliff chunk, 5 m",
+   "avg": "#8a857c",
+   "tris": [
+    1400,
+    339
+   ]
+  },
+  "cliff_c": {
+   "file": "rock/cliff_c",
+   "size": [
+    20.23,
+    7.18,
+    6.59
+   ],
+   "what": "long cliff wall, 20 m",
+   "avg": "#968a7b",
+   "tris": [
+    1999,
+    825
+   ]
+  }
+ },
+ "flora": {
+  "poplar": {
+   "file": "flora/poplar",
+   "avg": "#495d18",
+   "cover": 0.35,
+   "kb": 77
+  },
+  "shisham": {
+   "file": "flora/shisham",
+   "avg": "#5d7432",
+   "cover": 0.3,
+   "kb": 73
+  },
+  "eucalyptus": {
+   "file": "flora/eucalyptus",
+   "avg": "#60682e",
+   "cover": 0.19,
+   "kb": 75
+  },
+  "hedge": {
+   "file": "flora/hedge",
+   "avg": "#637932",
+   "cover": 0.64,
+   "kb": 83
+  },
+  "cypress": {
+   "file": "flora/cypress",
+   "avg": "#4a5a2d",
+   "cover": 0.44,
+   "kb": 123
+  },
+  "palm": {
+   "file": "flora/palm",
+   "avg": "#596423",
+   "cover": 0.57,
+   "kb": 118
+  },
+  "shrub": {
+   "file": "flora/shrub",
+   "avg": "#5c5c3f",
+   "cover": 0.26,
+   "kb": 152
+  },
+  "bush": {
+   "file": "flora/bush",
+   "avg": "#5d6743",
+   "cover": 0.31,
+   "kb": 108
+  },
+  "grass": {
+   "file": "flora/grass",
+   "avg": "#6d6e41",
+   "cover": 0.33,
+   "kb": 185
+  },
+  "flowers": {
+   "file": "flora/flowers",
+   "avg": "#7f8056",
+   "cover": 0.23,
+   "kb": 156
+  },
+  "spruce": {
+   "file": "flora/spruce",
+   "avg": "#474e35",
+   "cover": 0.23,
+   "kb": 134
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "poplar": {
+  "file": "flora/poplar",
+  "avg": "#495d18",
+  "cover": 0.35,
+  "kb": 77
+ },
+ "shisham": {
+  "file": "flora/shisham",
+  "avg": "#5d7432",
+  "cover": 0.3,
+  "kb": 73
+ },
+ "eucalyptus": {
+  "file": "flora/eucalyptus",
+  "avg": "#60682e",
+  "cover": 0.19,
+  "kb": 75
+ },
+ "hedge": {
+  "file": "flora/hedge",
+  "avg": "#637932",
+  "cover": 0.64,
+  "kb": 83
+ },
+ "cypress": {
+  "file": "flora/cypress",
+  "avg": "#4a5a2d",
+  "cover": 0.44,
+  "kb": 123
+ },
+ "palm": {
+  "file": "flora/palm",
+  "avg": "#596423",
+  "cover": 0.57,
+  "kb": 118
+ },
+ "shrub": {
+  "file": "flora/shrub",
+  "avg": "#5c5c3f",
+  "cover": 0.26,
+  "kb": 152
+ },
+ "bush": {
+  "file": "flora/bush",
+  "avg": "#5d6743",
+  "cover": 0.31,
+  "kb": 108
+ },
+ "grass": {
+  "file": "flora/grass",
+  "avg": "#6d6e41",
+  "cover": 0.33,
+  "kb": 185
+ },
+ "flowers": {
+  "file": "flora/flowers",
+  "avg": "#7f8056",
+  "cover": 0.23,
+  "kb": 156
+ },
+ "spruce": {
+  "file": "flora/spruce",
+  "avg": "#474e35",
+  "cover": 0.23,
+  "kb": 134
+ }
+}

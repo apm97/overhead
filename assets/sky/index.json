@@ -1,0 +1,414 @@
+{
+ "_": {
+  "files": "sky/<name>.hdr 512x256 light, sky/<name>.webp 2048x1024 dome",
+  "azimuth": "degrees in the image: 0 = image centre, + to the right. In three.js equirect mapping image centre (u .5) is world +X and + right turns toward +Z",
+  "hdr": "every hdr is scaled so the mean sky radiance is 0.5; sun clamped to 20x mean sky. suggest = natural brightness of that sky compared with day",
+  "webp": "sRGB of (scene linear x exposure). Below `shoulder` it is exact, above it rolls to 1. To match the hdr: hdr = srgbToLinear(webp) x hdrGain",
+  "colours": "zenith/horizon/ground are linear, same units as the webp. *Hex are sRGB",
+  "ground": "lower half is horizon haze fading to a lit ground tone, never a mirrored sky",
+  "sun.power": "irradiance of the clamped-off sun in webp units, 0 where the disc was veiled or clipped at capture. dawn/dusk el is where the sun would be, no disc to be seen"
+ },
+ "day_clear": {
+  "source": "rustig_koppie_puresky",
+  "sun": {
+   "az": 35.02,
+   "el": 28.3,
+   "color": "#feffe8",
+   "power": 14.261
+  },
+  "zenith": [
+   0.1301,
+   0.2345,
+   0.4782
+  ],
+  "horizon": [
+   0.7305,
+   1.0193,
+   1.2527
+  ],
+  "ground": [
+   0.0556,
+   0.0823,
+   0.1279
+  ],
+  "zenithHex": "#6585b8",
+  "horizonHex": "#c9e9ff",
+  "groundHex": "#435164",
+  "skyMean": 0.539,
+  "exposure": 2.200915,
+  "hdrGain": 0.9277,
+  "shoulder": 0.72,
+  "webpKB": 34,
+  "hdrKB": 157,
+  "quality": 94,
+  "what": "clear blue, a few small clouds",
+  "suggest": 1,
+  "hdr": "day_clear.hdr",
+  "dome": "day_clear.webp"
+ },
+ "day_cumulus": {
+  "source": "kloofendal_48d_partly_cloudy_puresky",
+  "sun": {
+   "az": 34.26,
+   "el": 47.88,
+   "color": "#fbffee",
+   "power": 2.315
+  },
+  "zenith": [
+   0.3518,
+   0.4008,
+   0.4977
+  ],
+  "horizon": [
+   0.3417,
+   0.3842,
+   0.4449
+  ],
+  "ground": [
+   0.0664,
+   0.0722,
+   0.0864
+  ],
+  "zenithHex": "#a0aabb",
+  "horizonHex": "#9ea7b2",
+  "groundHex": "#494c53",
+  "skyMean": 0.3452,
+  "exposure": 0.794971,
+  "hdrGain": 1.4482,
+  "shoulder": 0.72,
+  "webpKB": 102,
+  "hdrKB": 208,
+  "quality": 94,
+  "what": "fair weather cumulus",
+  "suggest": 1,
+  "hdr": "day_cumulus.hdr",
+  "dome": "day_cumulus.webp"
+ },
+ "golden": {
+  "source": "kloppenheim_06_puresky",
+  "sun": {
+   "az": 39.4,
+   "el": 6.86,
+   "color": "#ffcc8a",
+   "power": 0.001
+  },
+  "zenith": [
+   0.1503,
+   0.2233,
+   0.3448
+  ],
+  "horizon": [
+   0.6224,
+   0.5346,
+   0.452
+  ],
+  "ground": [
+   0.0828,
+   0.0909,
+   0.0986
+  ],
+  "zenithHex": "#6c829f",
+  "horizonHex": "#cfc1b3",
+  "groundHex": "#515558",
+  "skyMean": 0.5164,
+  "exposure": 0.547124,
+  "hdrGain": 0.9683,
+  "shoulder": 0.72,
+  "webpKB": 105,
+  "hdrKB": 183,
+  "quality": 94,
+  "what": "low warm sun, soft broken clouds",
+  "suggest": 0.45,
+  "hdr": "golden.hdr",
+  "dome": "golden.webp"
+ },
+ "dusk": {
+  "source": "qwantani_dusk_2_puresky",
+  "sun": {
+   "az": 32.76,
+   "el": -2,
+   "color": "#ffb5a4",
+   "power": 0.0
+  },
+  "zenith": [
+   0.1907,
+   0.2128,
+   0.3732
+  ],
+  "horizon": [
+   0.4968,
+   0.287,
+   0.316
+  ],
+  "ground": [
+   0.0771,
+   0.0629,
+   0.0832
+  ],
+  "zenithHex": "#797fa4",
+  "horizonHex": "#bb9298",
+  "groundHex": "#4e4751",
+  "skyMean": 0.3687,
+  "exposure": 0.294581,
+  "hdrGain": 1.3563,
+  "shoulder": 0.72,
+  "webpKB": 30,
+  "hdrKB": 189,
+  "quality": 94,
+  "what": "after sunset, pink to blue",
+  "suggest": 0.12,
+  "hdr": "dusk.hdr",
+  "dome": "dusk.webp"
+ },
+ "night_city": {
+  "source": "kloppenheim_07_puresky",
+  "zenith": [
+   0.0217,
+   0.0333,
+   0.0592
+  ],
+  "horizon": [
+   0.071,
+   0.0644,
+   0.0717
+  ],
+  "ground": [
+   0.0063,
+   0.0077,
+   0.0109
+  ],
+  "zenithHex": "#293345",
+  "horizonHex": "#4b484c",
+  "groundHex": "#13151b",
+  "skyMean": 0.0444,
+  "exposure": 0.114146,
+  "hdrGain": 11.2609,
+  "shoulder": 0.5,
+  "webpKB": 40,
+  "hdrKB": 206,
+  "quality": 94,
+  "what": "dark blue cloud, warm street glow at the horizon",
+  "suggest": 0.02,
+  "hdr": "night_city.hdr",
+  "dome": "night_city.webp",
+  "sun": null
+ },
+ "night_stars": {
+  "source": "rogland_clear_night",
+  "zenith": [
+   0.0333,
+   0.0436,
+   0.0576
+  ],
+  "horizon": [
+   0.0486,
+   0.054,
+   0.0656
+  ],
+  "ground": [
+   0.0077,
+   0.0088,
+   0.0101
+  ],
+  "zenithHex": "#333b44",
+  "horizonHex": "#3e4248",
+  "groundHex": "#15171a",
+  "skyMean": 0.0461,
+  "exposure": 0.129646,
+  "hdrGain": 10.8528,
+  "shoulder": 0.5,
+  "webpKB": 204,
+  "hdrKB": 225,
+  "quality": 94,
+  "what": "Milky Way arch, very dark",
+  "suggest": 0.006,
+  "hdr": "night_stars.hdr",
+  "dome": "night_stars.webp",
+  "sun": null
+ },
+ "overcast_snow": {
+  "source": "mud_road_puresky",
+  "sun": null,
+  "zenith": [
+   0.6443,
+   0.6635,
+   0.7267
+  ],
+  "horizon": [
+   0.417,
+   0.4212,
+   0.4402
+  ],
+  "ground": [
+   0.4561,
+   0.4795,
+   0.5448
+  ],
+  "zenithHex": "#d2d5dd",
+  "horizonHex": "#adaeb1",
+  "groundHex": "#b4b8c3",
+  "skyMean": 0.5387,
+  "exposure": 0.994951,
+  "hdrGain": 0.9281,
+  "shoulder": 0.72,
+  "webpKB": 32,
+  "hdrKB": 170,
+  "quality": 94,
+  "what": "bright soft overcast, ground lit as snow",
+  "suggest": 0.9,
+  "hdr": "overcast_snow.hdr",
+  "dome": "overcast_snow.webp"
+ },
+ "mountain_clear": {
+  "source": "pizzo_pernice_puresky",
+  "sun": {
+   "az": 36.26,
+   "el": 53.12,
+   "color": "#fff9f3",
+   "power": 4.709
+  },
+  "zenith": [
+   0.135,
+   0.2216,
+   0.3945
+  ],
+  "horizon": [
+   0.403,
+   0.5482,
+   0.7431
+  ],
+  "ground": [
+   0.0375,
+   0.0542,
+   0.081
+  ],
+  "zenithHex": "#6782a9",
+  "horizonHex": "#aac3e0",
+  "groundHex": "#364250",
+  "skyMean": 0.3112,
+  "exposure": 1.249119,
+  "hdrGain": 1.6066,
+  "shoulder": 0.72,
+  "webpKB": 32,
+  "hdrKB": 174,
+  "quality": 94,
+  "what": "deep blue high altitude sky",
+  "suggest": 0.9,
+  "hdr": "mountain_clear.hdr",
+  "dome": "mountain_clear.webp"
+ },
+ "haze_warm": {
+  "source": "kloofendal_28d_misty_puresky",
+  "sun": {
+   "az": -10.82,
+   "el": 28.52,
+   "color": "#fff1d6",
+   "power": 0.162
+  },
+  "zenith": [
+   0.3855,
+   0.3792,
+   0.3786
+  ],
+  "horizon": [
+   0.7954,
+   0.6098,
+   0.3975
+  ],
+  "ground": [
+   0.1325,
+   0.1086,
+   0.0837
+  ],
+  "zenithHex": "#a7a6a5",
+  "horizonHex": "#e7cda9",
+  "groundHex": "#665d52",
+  "skyMean": 0.6002,
+  "exposure": 0.652354,
+  "hdrGain": 0.8331,
+  "shoulder": 0.72,
+  "webpKB": 27,
+  "hdrKB": 178,
+  "quality": 94,
+  "what": "dusty golden South Asian haze",
+  "suggest": 0.8,
+  "hdr": "haze_warm.hdr",
+  "dome": "haze_warm.webp"
+ },
+ "fog_bay": {
+  "source": "kloppenheim_01_puresky",
+  "sun": {
+   "az": 35.66,
+   "el": 3.31,
+   "color": "#ffc597",
+   "power": 0.002
+  },
+  "zenith": [
+   0.402,
+   0.4536,
+   0.5636
+  ],
+  "horizon": [
+   0.4484,
+   0.4207,
+   0.4342
+  ],
+  "ground": [
+   0.1017,
+   0.0994,
+   0.1023
+  ],
+  "zenithHex": "#aab4c6",
+  "horizonHex": "#b3aeb0",
+  "groundHex": "#5a595a",
+  "skyMean": 0.4935,
+  "exposure": 0.541788,
+  "hdrGain": 1.0131,
+  "shoulder": 0.72,
+  "webpKB": 26,
+  "hdrKB": 139,
+  "quality": 94,
+  "what": "thin sea mist with a low sun breaking through",
+  "suggest": 0.4,
+  "hdr": "fog_bay.hdr",
+  "dome": "fog_bay.webp"
+ },
+ "dawn": {
+  "source": "qwantani_dawn_puresky",
+  "sun": {
+   "az": 34.87,
+   "el": 0,
+   "color": "#ffedcd",
+   "power": 0.0
+  },
+  "zenith": [
+   0.1551,
+   0.1994,
+   0.3042
+  ],
+  "horizon": [
+   0.6886,
+   0.5408,
+   0.4495
+  ],
+  "ground": [
+   0.0679,
+   0.0693,
+   0.0789
+  ],
+  "zenithHex": "#6e7b96",
+  "horizonHex": "#d8c2b3",
+  "groundHex": "#4a4a4f",
+  "skyMean": 0.4302,
+  "exposure": 0.334846,
+  "hdrGain": 1.1621,
+  "shoulder": 0.72,
+  "webpKB": 23,
+  "hdrKB": 153,
+  "quality": 94,
+  "what": "sun at the horizon, pink band",
+  "suggest": 0.25,
+  "hdr": "dawn.hdr",
+  "dome": "dawn.webp"
+ }
+}
